@@ -7,11 +7,12 @@
 | Component | License | Obligations |
 | :--- | :--- | :--- |
 | **Chromium Core** | `BSD-3-Clause` (+ bundled MIT/Apache/LGPL/MPL) | Preserve copyright notices & `viv://credits`; run `//tools/licenses/licenses.py` every release; respect LGPL dynamic-linking rules for bundled media libs. |
-| **`adblock-rust`** | `MPL-2.0` | File-level copyleft: any modifications to `adblock-rust` source files must be released under MPL-2.0. |
+| **`adblock-rust` (`adblock 0.13.11`)** | `MPL-2.0` | File-level weak copyleft: unmodified crates.io dependency used by `services/viv_shield` (`default-features = false`, `embedded-domain-resolver`, `full-regex-handling`). If any `adblock-rust` source files are modified, those modified files must be published under MPL-2.0 with source availability and copyright notices preserved; VIV's own files may remain under their chosen license. |
+| **`ed25519-dalek 3.0.0` / `curve25519-dalek 5.1.0` / `subtle 2.6.1`** | `BSD-3-Clause` | Preserve copyright notices, license text, and no-endorsement clause. Uses `verify_strict` without `hazmat` or `legacy_compatibility`. `curve25519-dalek 5.1.0` includes the fix for `RUSTSEC-2026-0620`. |
 | **Arti (Tor)** | `MIT OR Apache-2.0` | Include license & NOTICE attributions. |
 | **ONNX Runtime** | `MIT` | Include MIT notice; verify `Microsoft.AI.DirectML` redistribution terms before bundling. |
 | **Filter Lists** (EasyList / uBlock assets) | `GPL-3.0` / `CC-BY-SA-3.0` | Attribute authors visibly; publish modifications if altering lists. |
-| **Rust Crates (`Cargo.lock`)** | Primarily `MIT` / `Apache-2.0` / `ISC` | Enforced via `cargo deny` allowlist in CI (block GPL/AGPL accidental linking). |
+| **Rust Crates (`Cargo.lock`)** | `MIT` / `Apache-2.0` / `BSD-3-Clause` / `Unicode-3.0` / `ISC` / `MPL-2.0` (solely `adblock`) | Enforced via `cargo deny` allowlist in CI (block GPL/AGPL/LGPL-only/proprietary accidental linking). Dual-licensed/tri-licensed transitive crates satisfy the allowlist via their permissive branches (`aho-corasick` / `memchr` via `MIT`; `fiat-crypto` via `MIT` / `Apache-2.0`; `unicode-ident` via `(MIT OR Apache-2.0) AND Unicode-3.0`). |
 | **AI Model Weights** | Model-specific (Apache-2.0 / custom) | Verify license explicitly per weight manifest before offering download/bundling. |
 | **Widevine CDM** | Proprietary (Google LLC) | **DEFERRED.** Do not download, copy, extract, or bundle without an executed Widevine license agreement. |
 | **H.264 / AAC Software Codecs** | Commercial patent considerations | Default to royalty-free codecs (`AV1`, `VP9`, `Opus`); obtain legal review prior to enabling commercial software H.264/AAC builds. |

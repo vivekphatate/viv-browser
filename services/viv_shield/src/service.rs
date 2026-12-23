@@ -25,10 +25,20 @@ impl<E: FilterEngine> ShieldService<E> {
         }
     }
 
+    /// Returns a shared reference to the underlying [`FilterEngine`].
+    pub fn engine(&self) -> &E {
+        &self.engine
+    }
+
+    /// Returns a mutable reference to the underlying [`FilterEngine`].
+    pub fn engine_mut(&mut self) -> &mut E {
+        &mut self.engine
+    }
+
     /// Validates input bounds and delegates request evaluation to the underlying engine.
     ///
     /// Returns [`ErrorCode::EngineNotIntegrated`] and an explicit
-    /// [`FilterAction::EngineNotIntegrated`] decision when no real engine is integrated.
+    /// [`FilterAction::EngineNotIntegrated`] decision when no verified engine is active.
     pub fn evaluate_request(&self, meta: &RequestMeta) -> (FilterDecision, Option<VivError>) {
         if let Err(err) = meta.validate() {
             self.diagnostics.record(DiagnosticEvent::new(
@@ -66,11 +76,11 @@ impl<E: FilterEngine> ShieldService<E> {
                     action: FilterAction::EngineNotIntegrated,
                     rule_id: None,
                     redirect_target: None,
-                    reason: "no real filtering engine is integrated in Phase 1".to_owned(),
+                    reason: "no verified filtering engine is active".to_owned(),
                 },
                 Some(VivError::new(
                     ErrorCode::EngineNotIntegrated,
-                    "viv_shield is unavailable until adblock-rust is integrated",
+                    "viv_shield is unavailable until a signature-verified filter list is loaded",
                 )),
             ),
             other => (
@@ -100,12 +110,12 @@ impl<E: FilterEngine> ServiceLifecycle for ShieldService<E> {
                 ServiceId::Shield,
                 DiagnosticLevel::Info,
                 "shield.init",
-                "initialized with active filtering engine",
+                "initialized with active verified filtering engine",
             ));
         } else {
             let err = VivError::new(
                 ErrorCode::EngineNotIntegrated,
-                "Phase 1 scaffold only: adblock-rust is not yet integrated",
+                "no verified filtering engine or signed filter list is active",
             );
             self.lifecycle
                 .transition_to(ServiceState::Unavailable, Some(err))?;
@@ -113,7 +123,7 @@ impl<E: FilterEngine> ServiceLifecycle for ShieldService<E> {
                 ServiceId::Shield,
                 DiagnosticLevel::Warn,
                 "shield.init",
-                "initialized in Unavailable state (no filtering engine integrated)",
+                "initialized in Unavailable state (no verified filtering engine active)",
             ));
         }
         Ok(self.lifecycle.status())

@@ -1,6 +1,6 @@
 [package]
 name = "viv_shield"
-description = "Phase 1 infrastructure and filtering interfaces for VIV Shield. Ad/tracker blocking is NOT functional until adblock-rust is integrated in Phase 2."
+description = "VIV Shield filtering service: adblock-rust (0.13.x) engine behind strict Ed25519 signed filter-list verification."
 edition.workspace = true
 version.workspace = true
 authors.workspace = true
@@ -8,7 +8,13 @@ publish.workspace = true
 
 [dependencies]
 viv_common_rs = { path = "../viv_common_rs" }
+adblock = { version = "0.13.11", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+ed25519-dalek = { version = "3.0.0", default-features = false, features = ["fast", "zeroize"] }
+sha2 = { version = "0.11", default-features = false }
 serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
 
 [lints]
 workspace = true

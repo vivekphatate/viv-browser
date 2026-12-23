@@ -18,8 +18,10 @@ ignore = []
 
 [licenses]
 confidence-threshold = 0.8
-# Strict permissive-only allowlist for Phase 1 crates.
-# Note: Phase 2 (adblock-rust, MPL-2.0) will require an explicit ADR-reviewed policy update.
+# Strict permissive + weak file-level copyleft allowlist for Phase 2A.
+# MPL-2.0 is permitted specifically for the unmodified `adblock` (`adblock-rust` 0.13.x)
+# dependency used by `services/viv_shield`; see docs/LICENSING_COMPLIANCE.md.
+# Strong copyleft (GPL/AGPL/LGPL-only), proprietary, and unknown licenses remain denied.
 allow = [
     "MIT",
     "Apache-2.0",
@@ -27,6 +29,7 @@ allow = [
     "BSD-2-Clause",
     "BSD-3-Clause",
     "ISC",
+    "MPL-2.0",
 ]
 # Copyleft, proprietary, and unknown licenses are denied by omission from `allow`.
 exceptions = []
