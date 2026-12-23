@@ -1,0 +1,38 @@
+# VIV Browser — Rust Services Workspace
+#
+# Phase 1 Active Crates:
+#   - services/viv_common_rs : shared types, lifecycle, config, bounded IPC, diagnostics
+#   - services/viv_shield    : filtering interfaces & lifecycle infrastructure ONLY
+#                              (adblock-rust NOT yet integrated; reports Unavailable honestly)
+#
+# Planned Activation Order:
+#   Phase 2: integrate adblock-rust + Ed25519 list verification into services/viv_shield
+#   Phase 3: services/viv_vault  (Argon2id + XChaCha20-Poly1305 + TPM/DPAPI)
+#   Phase 4: services/viv_sanitizer, services/viv_ai (ONNX Runtime),
+#            services/viv_conduit (Arti — after Phase 4 API verification gate)
+
+[workspace]
+resolver = "2"
+members = [
+    "services/viv_common_rs",
+    "services/viv_shield",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+authors = ["VIV Browser Engineering"]
+# License intentionally unassigned pending final legal review (see docs/LICENSING_COMPLIANCE.md).
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+zeroize = { version = "1.8", features = ["derive"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+all = "deny"

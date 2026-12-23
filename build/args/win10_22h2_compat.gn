@@ -1,0 +1,12 @@
+# VIV Browser — Windows 10 22H2 x64 Compatibility Target Build
+# Secondary/Compat Target — Separately tested on clean Win10 22H2 VM.
+# See docs/adr/ADR-0007-windows-target-and-build-topology.md for OS limitations:
+#   - Windows 10 mainstream EOS / ESU caveats apply.
+#   - Native Windows 11 Mica backdrop is unavailable (falls back to solid slate chrome).
+#   - Hardware CET availability depends on legacy CPU/OS capability.
+
+import("//viv/build/args/win11_x64_release.gn")
+
+# Explicit compat flag for VIV shell visual fallbacks (guarded in src/viv/ui/theme)
+# Wire this GN arg once Phase 1 introduces //viv/BUILD.gn.
+# viv_enable_win10_compat_ui = true

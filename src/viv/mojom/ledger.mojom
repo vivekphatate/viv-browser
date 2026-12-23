@@ -1,0 +1,32 @@
+// VIV Browser — VIV Ledger IPC Contract (v1.0)
+// Trust Boundary: LPAC Network Service / Blink Hooks -> Browser Broker ring buffer.
+// Invariant: Every recorded event must correspond to a real enforced action.
+
+module viv.ledger.mojom;
+
+[Extensible]
+enum PrivacyEventKind {
+  [Default] kUnknown = 0,
+  kRequestBlocked = 1,
+  kRequestRedirected = 2,
+  kThirdPartyCookieBlocked = 3,
+  kFingerprintApiFarbled = 4,
+  kHttpsUpgraded = 5,
+  kWebRtcLeakBlocked = 6,
+  kTorCircuitRotated = 7,
+};
+
+struct PrivacyEvent {
+  uint64 sequence_id;
+  uint64 timestamp_unix_ms;
+  uint32 tab_id;
+  string container_id;
+  PrivacyEventKind kind;
+  string origin_host;
+  string rule_id;
+};
+
+interface LedgerObserver {
+  // Fire-and-forget async notification so logging never stalls navigation.
+  RecordEvent(PrivacyEvent event);
+};

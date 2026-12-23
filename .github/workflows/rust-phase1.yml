@@ -1,0 +1,69 @@
+name: VIV Browser — Phase 1B Rust & Supply-Chain CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  layout-and-policy:
+    name: Repository Layout & ADR Policy Gates
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify repository layout, ADR invariants, and patch budget
+        run: python scripts/verify_layout.py
+      - name: Dry-run sync and build plans (no Chromium download)
+        run: |
+          python scripts/sync.py --dry-run
+          python scripts/build.py --target win11_x64_debug --dry-run
+          python scripts/build.py --target win10_22h2_compat --dry-run
+
+  rust-workspace:
+    name: Rust Infrastructure & Supply-Chain Gates (MSVC)
+    runs-on: windows-2022
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Install cargo-deny and cargo-audit
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny,cargo-audit
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy lints (deny warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Run unit and integration tests
+        run: cargo test --workspace --all-targets
+      - name: Run doc tests
+        run: cargo test --workspace --doc
+      - name: Supply-chain check (cargo-deny)
+        run: cargo deny check advisories bans licenses sources
+      - name: Security advisory check (cargo-audit)
+        run: cargo audit
+      - name: Verify no unsafe Rust across services/
+        shell: pwsh
+        run: |
+          $hits = Get-ChildItem -Path services -Recurse -Filter "*.rs" |
+            Select-String -Pattern '\bunsafe\b' |
+            Where-Object {
+              $_.Line -notmatch 'forbid\(unsafe_code\)' -and
+              $_.Line -notmatch '^\s*//'
+            }
+          if ($hits) {
+            $hits | ForEach-Object { Write-Error "$($_.Path):$($_.LineNumber): $($_.Line)" }
+            exit 1
+          }
+          Write-Host "[OK] Zero unsafe Rust usage detected across services/."

@@ -1,0 +1,20 @@
+// VIV Browser — VIV Vault IPC Contract (v1.0)
+// Trust Boundary: Browser Broker -> viv_vault (Zero-Net Restricted Token).
+// Invariant: `verified_origin` MUST be computed by the Broker from RenderFrameHost.
+
+module viv.vault.mojom;
+
+import "viv/mojom/common.mojom";
+
+struct MaskedEntry {
+  string entry_id;
+  string origin_display;
+  string username_masked;
+};
+
+interface VaultService {
+  GetStatus() => (viv.common.mojom.ServiceStatus status);
+  ListEntriesForOrigin(string verified_origin)
+      => (array<MaskedEntry> entries, viv.common.mojom.ErrorCode error);
+  Lock() => (viv.common.mojom.ServiceState state);
+};

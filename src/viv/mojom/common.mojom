@@ -1,0 +1,47 @@
+// VIV Browser — Common Versioned Mojo Types (Contract v1.0)
+// Status: Phase 1 IPC Specification (not yet compiled into Chromium).
+
+module viv.common.mojom;
+
+const uint32 kProtocolMajor = 1;
+const uint32 kProtocolMinor = 0;
+const uint32 kMaxFrameBytes = 1048576; // 1 MiB hard envelope ceiling
+
+[Extensible]
+enum ServiceState {
+  [Default] kUnknown = 0,
+  kUninitialized = 1,
+  kInitializing = 2,
+  kReady = 3,
+  kDegraded = 4,
+  kUnavailable = 5,
+  kStopping = 6,
+  kStopped = 7,
+  kFailed = 8,
+};
+
+[Extensible]
+enum ErrorCode {
+  [Default] kInternalError = 0,
+  kInvalidInput = 1,
+  kPayloadTooLarge = 2,
+  kUnauthorizedOrigin = 3,
+  kEngineNotIntegrated = 4,
+  kInvalidLifecycleTransition = 5,
+  kConfigInvalid = 6,
+  kPermissionDenied = 7,
+  kTimeout = 8,
+  kNetworkForbidden = 9,
+  kSerializationError = 10,
+};
+
+struct ServiceStatus {
+  string service_name;
+  string service_version;
+  uint32 protocol_major;
+  uint32 protocol_minor;
+  ServiceState state;
+  bool has_error;
+  ErrorCode error_code;
+  string message;
+};

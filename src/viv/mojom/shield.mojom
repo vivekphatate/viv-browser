@@ -1,0 +1,58 @@
+// VIV Browser — VIV Shield IPC Contract (v1.0)
+// Trust Boundary: Browser Broker / LPAC Network Service -> viv_shield (Rust)
+// Status: Phase 1 Specification. Blocking MUST report kEngineNotIntegrated until
+// adblock-rust is actually compiled and verified in Phase 2.
+
+module viv.shield.mojom;
+
+import "viv/mojom/common.mojom";
+
+const uint32 kSchemaVersionMajor = 1;
+const uint32 kSchemaVersionMinor = 0;
+const uint32 kMaxUrlLength = 8192;
+
+[Extensible]
+enum ResourceType {
+  [Default] kOther = 0,
+  kDocument = 1,
+  kScript = 2,
+  kImage = 3,
+  kStylesheet = 4,
+  kXmlHttpRequest = 5,
+  kFont = 6,
+  kMedia = 7,
+  kSubFrame = 8,
+  kWebSocket = 9,
+};
+
+[Extensible]
+enum FilterAction {
+  [Default] kIndeterminate = 0,
+  kAllow = 1,
+  kBlock = 2,
+  kRedirect = 3,
+  kEngineNotIntegrated = 4,
+};
+
+struct RequestMeta {
+  string url;               // Bounded <= kMaxUrlLength
+  string first_party_url;   // Derived from committed document / frame tree
+  ResourceType resource_type;
+  uint32 tab_id;
+  string container_id;
+  bool is_tor_context;
+};
+
+struct FilterDecision {
+  FilterAction action;
+  bool has_rule_id;
+  string rule_id;
+  string redirect_target;
+  string reason;
+};
+
+interface ShieldService {
+  GetStatus() => (viv.common.mojom.ServiceStatus status);
+  EvaluateRequest(RequestMeta meta) => (FilterDecision decision, viv.common.mojom.ErrorCode error);
+  Shutdown() => (viv.common.mojom.ServiceState state);
+};

@@ -1,0 +1,18 @@
+// VIV Browser — VIV Conduit (Tor / Arti) & VIV Lens (Local AI) IPC Contracts (v1.0)
+// Note: viv_conduit implementation is gated on the Phase 4 Arti API verification gate (ADR-0003).
+
+module viv.conduit.mojom;
+
+import "viv/mojom/common.mojom";
+
+struct SocksEndpoint {
+  string loopback_host; // MUST be 127.0.0.1 or ::1
+  uint16 port;
+  string isolation_token;
+};
+
+interface TorControlService {
+  GetStatus() => (viv.common.mojom.ServiceStatus status);
+  RotateCircuit(string window_isolation_key) => (bool rotated, viv.common.mojom.ErrorCode error);
+  Shutdown() => (viv.common.mojom.ServiceState state);
+};

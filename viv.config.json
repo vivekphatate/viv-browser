@@ -1,0 +1,54 @@
+{
+  "project": "VIV Browser",
+  "phase": 0,
+  "architecture_revision": "1.1",
+  "primary_target": "win11_x64",
+  "compatibility_targets": [
+    "win10_22h2_x64"
+  ],
+  "paths": {
+    "recommended_external_engine_root": "C:\\src\\viv-engine",
+    "recommended_cargo_target_dir": "C:\\viv-build\\cargo",
+    "recommended_gn_out_root": "C:\\viv-build\\out",
+    "onedrive_sync_allowed_for_builds": false
+  },
+  "upstream": {
+    "chromium_channel": "stable",
+    "chromium_ref": "UNPINNED_VERIFY_BEFORE_SYNC",
+    "chromium_repo": "https://chromium.googlesource.com/chromium/src.git",
+    "adblock_rust_ref": "UNPINNED_VERIFY_BEFORE_SYNC",
+    "arti_ref": "UNPINNED_PHASE4_API_GATE_REQUIRED",
+    "onnx_runtime_ref": "UNPINNED_VERIFY_BEFORE_SYNC"
+  },
+  "deferred": {
+    "widevine_cdm": true,
+    "widevine_reason": "Deferred pending legal entity vetting, Widevine license agreement, and commercial requirements."
+  },
+  "policy": {
+    "max_direct_chromium_patches": 150,
+    "enforce_zero_telemetry_gate": true,
+    "enforce_lpac_network_service": true,
+    "allow_webview_wrapper": false,
+    "claim_tor_browser_parity": false
+  },
+  "build_requirements": {
+    "full_chromium_builder": {
+      "min_ram_gb": 32,
+      "recommended_ram_gb": 64,
+      "min_free_disk_gb": 150,
+      "recommended_free_disk_gb": 500,
+      "filesystem": "NTFS"
+    },
+    "local_dev_laptop": {
+      "min_ram_gb": 16,
+      "allowed_tasks": [
+        "docs",
+        "adrs",
+        "rust_services_dev",
+        "webui_dev",
+        "override_and_patch_authoring",
+        "verification_scripts"
+      ]
+    }
+  }
+}

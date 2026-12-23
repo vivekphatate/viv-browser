@@ -1,0 +1,69 @@
+# VIV Browser — cargo-deny Supply-Chain Policy (Phase 1B)
+# Enforces permissive licensing, blocks yanked/wildcard crates, restricts sources,
+# and bans networking/telemetry crates in Phase 1 core services.
+#
+# Run: cargo deny check advisories bans licenses sources
+
+[graph]
+targets = [
+    "x86_64-pc-windows-msvc",
+    "x86_64-pc-windows-gnu",
+]
+all-features = true
+
+[advisories]
+yanked = "deny"
+# Do not ignore advisories silently; any temporary exception requires id + reason + expiry.
+ignore = []
+
+[licenses]
+confidence-threshold = 0.8
+# Strict permissive-only allowlist for Phase 1 crates.
+# Note: Phase 2 (adblock-rust, MPL-2.0) will require an explicit ADR-reviewed policy update.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Unicode-3.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+]
+# Copyleft, proprietary, and unknown licenses are denied by omission from `allow`.
+exceptions = []
+
+[licenses.private]
+# Internal workspace crates (`publish = false`) intentionally omit a license field
+# until final legal selection (see docs/LICENSING_COMPLIANCE.md).
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+
+# Ban networking & telemetry crates from Phase 1 zero-network services
+# (`viv_common_rs` and `viv_shield`).
+# Any future network-capable service (e.g., Phase 4 `viv_conduit` Arti client)
+# must introduce an explicit scoped ADR-approved exception.
+deny = [
+    { name = "reqwest", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "hyper", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "ureq", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "isahc", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "attohttpc", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "curl", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "surf", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "awc", reason = "Networking crate banned in Phase 1 zero-network services" },
+    { name = "tonic", reason = "Networking/RPC crate banned in Phase 1 zero-network services" },
+    { name = "opentelemetry", reason = "Telemetry crate banned per VIV Zero policy" },
+    { name = "sentry", reason = "Telemetry/crash-reporting crate banned per VIV Zero policy" },
+    { name = "posthog", reason = "Analytics/telemetry crate banned per VIV Zero policy" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

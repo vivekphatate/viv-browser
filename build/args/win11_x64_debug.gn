@@ -1,0 +1,32 @@
+# VIV Browser — Windows 11 x64 Debug / Developer Component Build
+# Primary Target: Windows 11 x64 (23H2/24H2+)
+# NOTE: Run on dedicated NVMe build machine / cloud CI (see ADR-0007).
+
+target_os = "win"
+target_cpu = "x64"
+
+is_debug = true
+is_component_build = true
+symbol_level = 1
+blink_symbol_level = 0
+v8_symbol_level = 0
+
+# VIV Zero — Strip Google integration & telemetry at build time
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+enable_reporting = false
+safe_browsing_mode = 0
+enable_google_now = false
+use_unofficial_version_number = false
+
+# Widevine DRM explicitly DEFERRED pending licensing & commercial gates
+enable_widevine = false
+
+# Default to royalty-free codecs (AV1/VP9/Opus); legal review required before H.264/AAC
+proprietary_codecs = false
+ffmpeg_branding = "Chromium"
+
+# Keep Chromium sandbox & hardening active even in debug
+use_lld = true
+is_clang = true

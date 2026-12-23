@@ -1,0 +1,36 @@
+// VIV Browser — VIV Lens (Offline-First Local AI) IPC Contract (v1.0)
+// Trust Boundary: Browser Broker -> viv_ai (Zero-Net Windows AppContainer, ADR-0004).
+// Invariant: Input text MUST be pre-sanitized by viv_sanitizer; output is plain text only.
+
+module viv.ai.mojom;
+
+import "viv/mojom/common.mojom";
+
+const uint32 kMaxSanitizedPromptBytes = 65536; // 64 KiB cap
+
+[Extensible]
+enum InferenceBackend {
+  [Default] kNone = 0,
+  kOnnxDirectMl = 1,
+  kOnnxCpu = 2,
+};
+
+struct InferenceRequest {
+  string request_id;
+  string sanitized_text; // Bounded <= kMaxSanitizedPromptBytes
+  string user_instruction;
+  uint32 max_output_tokens;
+};
+
+struct InferenceResponse {
+  string request_id;
+  string plain_text_output; // Never executed as HTML/JS or tool call
+  InferenceBackend backend_used;
+};
+
+interface LensService {
+  GetStatus() => (viv.common.mojom.ServiceStatus status);
+  RunInference(InferenceRequest request)
+      => (InferenceResponse response, viv.common.mojom.ErrorCode error);
+  Abort(string request_id) => (bool aborted);
+};

@@ -1,0 +1,34 @@
+# VIV Browser — Windows 11 x64 Official Release Build
+# Primary Target: Windows 11 x64 (23H2/24H2+)
+# NOTE: Build inside signed, isolated release CI runner with >= 64 GB RAM & >= 500 GB NVMe.
+
+target_os = "win"
+target_cpu = "x64"
+
+is_debug = false
+is_official_build = true
+is_component_build = false
+symbol_level = 1
+chrome_pgo_phase = 0   # Flip to 2 once VIV PGO profile pipeline is active
+
+# VIV Zero — Compile-time telemetry & Google service removal
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+enable_reporting = false
+safe_browsing_mode = 0
+enable_rlz = false
+
+# Security mitigations
+is_clang = true
+use_lld = true
+is_cfi = true
+use_thin_lto = true
+enable_cet_shadow_stack = true
+
+# Widevine DRM explicitly DEFERRED pending licensing & commercial gates
+enable_widevine = false
+
+# Royalty-free codecs default pending commercial codec review
+proprietary_codecs = false
+ffmpeg_branding = "Chromium"

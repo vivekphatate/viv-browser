@@ -1,0 +1,66 @@
+# External Chromium checkout, depot_tools & heavy build outputs (never store inside OneDrive)
+/engine/
+/depot_tools/
+/out/
+/target/
+/dist/
+.gclient
+.gclient_entries
+.cipd/
+.ninja_*
+*.ninja
+*.obj
+*.o
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.exe
+*.dll
+*.msi
+*.dmp
+*.crx
+*.pak
+*.bin
+
+# Rust build artifacts
+services/*/target/
+**/*.rs.bk
+*.rlib
+*.rmeta
+
+# WebUI / Node
+node_modules/
+webui/*/dist/
+.pnpm-store/
+*.tsbuildinfo
+
+# Signing keys, certificates, secrets & environment overrides
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.jks
+*.keystore
+.env
+.env.*
+secrets/
+
+# Python / OS / IDE
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+
+# Local PDF export kept on disk outside version control (remove line to track)
+/architecture.pdf
