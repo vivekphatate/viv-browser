@@ -5,6 +5,7 @@
 #   - services/viv_shield    : adblock-rust (0.13.x) engine + strict Ed25519 signed list verification
 #   - services/viv_vault     : Argon2id + XChaCha20-Poly1305 encrypted credential core (KeySealer seam)
 #   - services/viv_sanitizer : pure-Rust HTML/DOM stripper & prompt-injection defense (for viv_ai)
+#   - services/viv_demo      : standalone CLI viva demo ([DEMO ONLY — NOT FOR PRODUCTION])
 #
 # Planned Activation Order:
 #   Phase 3: Chromium mojom bridges & Windows DPAPI/TPM/VirtualLock/AppContainer broker adapters
@@ -18,6 +19,7 @@ members = [
     "services/viv_shield",
     "services/viv_vault",
     "services/viv_sanitizer",
+    "services/viv_demo",
 ]
 
 [workspace.package]
