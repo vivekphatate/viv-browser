@@ -1,0 +1,18 @@
+[package]
+name = "viv_vault"
+description = "VIV Vault pure-Rust encrypted credential core (Argon2id + XChaCha20-Poly1305, safe KeySealer seam, strict zero-unsafe boundary)."
+edition.workspace = true
+version.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+viv_common_rs = { path = "../viv_common_rs" }
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc", "zeroize"] }
+chacha20poly1305 = { version = "0.11.0", default-features = false, features = ["alloc", "zeroize"] }
+serde.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true
