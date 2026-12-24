@@ -1,13 +1,14 @@
 # VIV Browser — Rust Services Workspace
 #
-# Phase 2B Active Crates:
+# Phase 2C Active Crates:
 #   - services/viv_common_rs : shared types, lifecycle, config, bounded IPC, diagnostics
 #   - services/viv_shield    : adblock-rust (0.13.x) engine + strict Ed25519 signed list verification
 #   - services/viv_vault     : Argon2id + XChaCha20-Poly1305 encrypted credential core (KeySealer seam)
+#   - services/viv_sanitizer : pure-Rust HTML/DOM stripper & prompt-injection defense (for viv_ai)
 #
 # Planned Activation Order:
-#   Phase 3: Chromium mojom bridges & Windows DPAPI/TPM/VirtualLock broker adapter
-#   Phase 4: services/viv_sanitizer, services/viv_ai (ONNX Runtime),
+#   Phase 3: Chromium mojom bridges & Windows DPAPI/TPM/VirtualLock/AppContainer broker adapters
+#   Phase 4: services/viv_ai (ONNX Runtime),
 #            services/viv_conduit (Arti — after Phase 4 API verification gate)
 
 [workspace]
@@ -16,6 +17,7 @@ members = [
     "services/viv_common_rs",
     "services/viv_shield",
     "services/viv_vault",
+    "services/viv_sanitizer",
 ]
 
 [workspace.package]

@@ -756,6 +756,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "viv_sanitizer"
+version = "0.1.0"
+dependencies = [
+ "viv_common_rs",
+]
+
+[[package]]
 name = "viv_shield"
 version = "0.1.0"
 dependencies = [
