@@ -1,4 +1,4 @@
-name: VIV Browser — Phase 1B Rust & Supply-Chain CI
+name: VIV Browser — Rust & Supply-Chain CI
 
 on:
   push:
