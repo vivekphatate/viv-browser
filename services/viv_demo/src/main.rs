@@ -274,6 +274,7 @@ fn run_vault_demo() {
         "https://example.com",
         "http://example.com",
         "https://evil.example.com",
+        "https://example.com:8443",
     ] {
         let origin = VerifiedOrigin::parse(candidate).expect("valid origin");
         let (matches, err) = store.list_entries_for_origin(&origin);
